@@ -93,13 +93,6 @@ const ViewClass = () => {
     <div className="classroom-page">
       <SidebarStudent />
 
-      <div className="classroom-content">
-        <div className="classroom-header">
-          <h1>
-            <FaChalkboardTeacher /> CLASSROOM INFORMATION
-          </h1>
-        </div>
-
         <div className="classroom-card">
           <div className="classroom-info-section">
             <div className="info-item">
@@ -158,7 +151,6 @@ const ViewClass = () => {
           </div>
         </div>
       </div>
-    </div>
   );
 };
 

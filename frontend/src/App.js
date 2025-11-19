@@ -139,7 +139,7 @@ function App() {
             <Route
               path="/join-game/:classId"
               element={
-                <ProtectedRoute allowedRoles={["student"]}>
+                <ProtectedRoute allowedRoles={["student", "teacher"]}>
                   <JoinGame />
                 </ProtectedRoute>
               }

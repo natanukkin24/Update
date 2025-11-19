@@ -56,10 +56,10 @@
 /* ===== QUIZ QUESTION PAGE STYLING ===== */
 
 .quiz-question-container {
-  max-width: 900px;
+  width: 120vh;
   margin: 2rem auto;
-  padding: 2rem;
-  background: #ffffff;
+  padding: 30px;
+  background-color:#778F51;
   border-radius: 16px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   font-family: "Poppins", sans-serif;
@@ -67,10 +67,18 @@
 
 .quiz-question-container h2 {
   text-align: center;
+  font-size: 28px;
+  color: white;
+  margin-bottom: 1.5rem;
+  font-weight: bold;
+}
+.quiz-question-container h3 {
+  text-align: center;
   font-size: 1.8rem;
-  color: #333;
+  color: white;
   margin-bottom: 1.5rem;
   font-weight: 600;
+  
 }
 
 /* ===== QUIZ INFO ===== */
@@ -89,7 +97,10 @@
   border-radius: 8px;
   font-size: 0.95rem;
   transition: all 0.2s ease;
+  background-color: #e0e0e0; /* light gray background */
+  color: #333; /* optional: darker text for contrast */
 }
+
 
 .quiz-info input:focus,
 .quiz-info textarea:focus,
@@ -97,6 +108,7 @@
   outline: none;
   border-color: #007bff;
   box-shadow: 0 0 4px rgba(0, 123, 255, 0.3);
+  
 }
 
 .quiz-info textarea {
@@ -125,6 +137,8 @@
   background: #f9f9f9;
   position: relative;
   transition: 0.3s ease;
+  background-color: #e0e0e0; /* light gray background */
+  color: #333; /* optional: darker text for contrast */
 }
 
 .question-item:hover {
@@ -162,6 +176,8 @@
   border-radius: 8px;
   font-size: 0.9rem;
   transition: 0.2s ease;
+  background-color: #e0e0e0; /* light gray background */
+  color: #333; /* optional: darker text for contrast */
 }
 
 .question-item select:focus,
@@ -183,7 +199,7 @@ button[type="button"] {
   display: inline-block;
   padding: 10px 16px;
   margin-top: 10px;
-  background: #007bff;
+  background: #F2CE77;
   color: white;
   border: none;
   border-radius: 8px;
@@ -192,7 +208,7 @@ button[type="button"] {
 }
 
 button[type="button"]:hover {
-  background: #0056b3;
+  background: #e0e0e0;
 }
 
 /* ===== SUBMIT BUTTON ===== */
@@ -257,7 +273,7 @@ html, body {
   max-width: 900px;
   margin: 2rem auto;
   padding: 2rem;
-  background: #ffffff;
+  background: #778F51;
   border-radius: 16px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   font-family: "Poppins", sans-serif;

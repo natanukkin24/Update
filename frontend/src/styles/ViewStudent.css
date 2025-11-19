@@ -23,6 +23,7 @@
   align-items: center;
   height: 85vh;
   border-radius: 12px 0 0 12px;
+ 
 }
 
 .teacher-profile {
@@ -71,15 +72,18 @@
 .menu button:hover {
   background-color: #4f6535;
 }
-
 .students-section {
+  position: relative;
   flex: 1;
-  background: rgba(248, 244, 225, 0.9);
-  padding: 20px;
+  width: 120vh;
+  padding:30px;
+  height: 100%;
   border-radius: 0 12px 12px 0;
+  box-sizing: border-box; 
   display: flex;
   flex-direction: column;
 }
+
 
 .students-title {
   display: inline-flex;
@@ -105,52 +109,63 @@
   overflow-y: auto;
   overflow-x: auto;
   border-radius: 12px;
-  background: #778f51;
+  background: transparent;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .students-table {
   width: 100%;
   min-width: 700px;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   table-layout: fixed;
-}
-
-.students-table th,
-.students-table td {
-  padding: 8px 10px;
-  font-size: 15px;
-  line-height: 1.2;
-  text-align: center;
-  color: white;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-  word-wrap: break-word;
-  font-weight: 600;
-  text-shadow: 1px 1px 2px black;
+  border-radius: 12px;
+  overflow: hidden;
 }
 
 .students-table th {
   background-color: #877242;
-  text-shadow: 1px 1px 2px black;
-  font-weight: 600;
-  top: 0;
-  z-index: 1;
+  color: white;
+  padding: 12px 10px;
+  font-size: 15px;
+  font-weight: bold;
+  text-align: center;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+  border: none;
 }
 
 .students-table th:first-child {
   border-top-left-radius: 12px;
-  text-shadow: 1px 1px 2px black;
 }
 .students-table th:last-child {
   border-top-right-radius: 12px;
-  text-shadow: 1px 1px 2px black;
 }
-.students-table tr:last-child td:first-child {
+
+.students-table td {
+  padding: 12px 10px;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: center;
+  color: white;
+  background-color: #778f51;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  word-wrap: break-word;
+  font-weight: 500;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  border-top: 2px solid black;
+}
+
+.students-table tbody tr:last-child td:first-child {
   border-bottom-left-radius: 12px;
-  text-shadow: 1px 1px 2px black;
 }
-.students-table tr:last-child td:last-child {
+.students-table tbody tr:last-child td:last-child {
   border-bottom-right-radius: 12px;
-  text-shadow: 1px 1px 2px black;
+}
+
+.students-table tbody tr:last-child td {
+  border-bottom: none;
 }
 
 .action-cell {
@@ -186,6 +201,10 @@
 }
 .remove-btn:hover {
   background-color: #c0392b;
+}
+td{
+  border: #000 solid 2px;
+  width: 100%;
 }
 
 @media (max-width: 992px) {

@@ -10,7 +10,6 @@
 .classroom-page {
   display: flex;
   min-height: 100vh;
-  background-color: #f5f5f5;
 }
 
 .classroom-content {
@@ -21,38 +20,26 @@
   flex-direction: column;
   align-items: center;
 }
-
-.classroom-header {
-  width: 100%;
-  max-width: 900px;
-  margin-bottom: 30px;
-}
-
-.classroom-header h1 {
-  font-size: 32px;
-  font-weight: bold;
-  color: #333;
+.classroom-card {
+  flex: 1;
+  padding: 30px;
+  width: 120vh;
+  border-radius: 20px 20px 20px 20px;
+  background-color: rgba(247, 230, 196, 0.9);
   display: flex;
   align-items: center;
-  gap: 15px;
-  padding-bottom: 15px;
-  border-bottom: 3px solid #7c9e68;
-}
-
-.classroom-card {
-  width: 100%;
-  max-width: 900px;
-  background-color: #ffffff;
-  border-radius: 15px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  padding: 40px;
+  opacity: 0.9;
+  height: 100%;
+  margin-top: 180px;
 }
 
 .classroom-info-section {
   display: flex;
-  flex-direction: column;
-  gap: 25px;
-  margin-bottom: 40px;
+  flex-direction: row;   
+  flex-wrap: wrap;      
+  gap: 20px;            
+  justify-content: center; 
+  margin-bottom: 20px;
 }
 
 .info-item {
@@ -64,6 +51,7 @@
   border-radius: 12px;
   border-left: 5px solid #7c9e68;
   transition: transform 0.2s, box-shadow 0.2s;
+  flex: 1 1 250px; /* flexible width, minimum 250px each */
 }
 
 .info-item:hover {
@@ -131,21 +119,7 @@
   border-top: 2px solid #e0e0e0;
 }
 
-.delete-classroom-btn {
-  background-color: #d32f2f;
-  color: white;
-  border: none;
-  padding: 15px 40px;
-  border-radius: 10px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  transition: all 0.3s;
-  box-shadow: 0 4px 10px rgba(211, 47, 47, 0.3);
-}
+
 
 .delete-classroom-btn:hover {
   background-color: #b71c1c;
@@ -202,7 +176,7 @@
 }
 
 .modal-content {
-  background-color: #ffffff;
+  background-color: #8B7745;
   border-radius: 15px;
   padding: 30px;
   max-width: 500px;
@@ -240,18 +214,24 @@
 .delete-title {
   color: #d32f2f;
   border-bottom-color: #d32f2f;
+  text-shadow: 2px 2px 4px black; 
 }
+
 
 .delete-warning {
   text-align: center;
   margin: 20px 0;
+  
 }
 
 .delete-warning p {
   font-size: 18px;
-  color: #333;
+  color: white;
   margin: 10px 0;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
 }
+
 
 .warning-text {
   font-size: 14px;

@@ -131,14 +131,24 @@
   transform: scale(1.2);
 }
 
-.next-icon {
+.enter-code-button {
   margin-top: 20px;
-  font-size: 32px;
-  cursor: pointer;
+  padding: 12px 24px;
+  background-color: #768e50;
   color: #fff;
-  transition: transform 0.2s ease;
+  border: 2px solid black;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  display: inline-block;
 }
 
-.next-icon:hover {
-  transform: scale(1.2);
+.enter-code-button:hover {
+  background-color: #8b7745;
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }
+

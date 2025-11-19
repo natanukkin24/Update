@@ -74,13 +74,15 @@
   width: 80vh;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   height: 80vh;
+  border: 3px solid black;
 }
 
-.title {
+h1.title {
   text-align: center;
   font-size: 2rem;
   font-weight: bold;
   margin-bottom: 24px;
+  padding-bottom: 40px;
   color: white;
   -webkit-text-stroke: 1px black;
   width: 100%;
@@ -95,7 +97,7 @@
 .label {
   display: block;
   margin-bottom: 6px;
-  font-weight: 500;
+  font-weight: 900;
   color: white;
 }
 
@@ -106,6 +108,7 @@
   border: 1px solid #ccc;
   font-size: 14px;
   box-sizing: border-box;
+  border: 1.5px solid black;
 }
 
 .input:focus {
@@ -120,6 +123,7 @@
   gap: 12px;
   margin-top: 20px;
   width: 100%;
+  
 }
 
 .btn {
@@ -136,6 +140,7 @@
 .create-btn {
   background-color: #887443;
   color: white;
+  border: 1.5px solid black;
 }
 
 .create-btn:hover {
@@ -145,6 +150,7 @@
 .cancel-btn {
   background-color: #818f88;
   color: white;
+  border: 1.5px solid black;
 }
 
 .cancel-btn:hover {

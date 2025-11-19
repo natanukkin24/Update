@@ -19,8 +19,9 @@ p {
   font-size: 36px;
   text-align: center;
   font-weight: 700;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  color: white;
   -webkit-text-stroke: 1px black;
+
 }
 
 .accounttype-box-container {

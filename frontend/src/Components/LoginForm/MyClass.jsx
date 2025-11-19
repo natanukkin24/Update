@@ -4,7 +4,6 @@ import {
   FaUserCircle,
   FaCog,
   FaSignOutAlt,
-  FaArrowRight,
   FaTimes,
 } from "react-icons/fa";
 import axios from "axios";
@@ -97,7 +96,7 @@ const MyClass = () => {
           <div className="class-box">
             <FaTimes className="close-icon" onClick={handleClose} />
             <div className="class-header">
-              <h1>MY CLASSES</h1>
+              <h1>MY CLASS</h1>
             </div>
 
             {loading ? (
@@ -121,11 +120,10 @@ const MyClass = () => {
                       <strong>Class Code:</strong> {classItem.classCode}
                     </p>
                     <div
-                      className="next-icon"
+                      className="enter-code-button"
                       onClick={() => handleEnterClass(classItem._id)}
-                      style={{ cursor: "pointer" }}
                     >
-                      <FaArrowRight />
+                      ENTER ROOM
                     </div>
                   </div>
                 ))}

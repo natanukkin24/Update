@@ -67,15 +67,51 @@ io.on('connection', (socket) => {
   console.log(`User connected: ${socket.userId} (${socket.userRole})`);
 
   // Join quiz room
-  socket.on('join-quiz', ({ quizId }) => {
+  socket.on('join-quiz', async ({ quizId }) => {
     socket.join(`quiz-${quizId}`);
     console.log(`User ${socket.userId} joined quiz room: ${quizId}`);
     
-    // Notify others in the room
-    socket.to(`quiz-${quizId}`).emit('player-joined', {
-      userId: socket.userId,
-      userRole: socket.userRole
-    });
+    // Fetch player data to include name information
+    try {
+      let playerData = {
+        userId: socket.userId,
+        id: socket.userId,
+        _id: socket.userId,
+        userRole: socket.userRole
+      };
+      
+      if (socket.userRole === 'student') {
+        const Student = require('./models/Student');
+        const student = await Student.findById(socket.userId).select('firstname lastname username avatar');
+        if (student) {
+          playerData.firstname = student.firstname;
+          playerData.lastname = student.lastname;
+          playerData.username = student.username;
+          playerData.avatar = student.avatar;
+        }
+      } else if (socket.userRole === 'teacher') {
+        const Teacher = require('./models/Teacher');
+        const teacher = await Teacher.findById(socket.userId).select('firstname lastname username avatar');
+        if (teacher) {
+          playerData.firstname = teacher.firstname;
+          playerData.lastname = teacher.lastname;
+          playerData.username = teacher.username;
+          playerData.avatar = teacher.avatar;
+        }
+      }
+      
+      // Notify others in the room with full player data
+      socket.to(`quiz-${quizId}`).emit('player-joined', playerData);
+    } catch (error) {
+      console.error('Error fetching player data for join-quiz:', error);
+      // Fallback to basic data if fetch fails
+      socket.to(`quiz-${quizId}`).emit('player-joined', {
+        userId: socket.userId,
+        id: socket.userId,
+        _id: socket.userId,
+        userRole: socket.userRole
+      });
+    }
   });
 
   // Leave quiz room
@@ -113,11 +149,25 @@ io.on('connection', (socket) => {
   });
 
   // Game state update
-  socket.on('game-state', (data) => {
+  socket.on('game-state', async (data) => {
     const { quizId, gameState } = data;
     
-    // If teacher starts the game, notify all players
+    // If teacher starts the game, update lobby status and notify all players
     if (gameState.status === 'started' && socket.userRole === 'teacher') {
+      try {
+        // Update lobby status to "starting" in the database
+        const Lobby = require('./models/Lobby');
+        const lobby = await Lobby.findOne({ quizId });
+        if (lobby && lobby.status === 'waiting') {
+          lobby.status = 'starting';
+          lobby.startedAt = new Date();
+          await lobby.save();
+        }
+      } catch (error) {
+        console.error('Error updating lobby status on game start:', error);
+        // Continue even if update fails
+      }
+      
       io.to(`quiz-${quizId}`).emit('game-started', {
         quizId,
         startedBy: socket.userId

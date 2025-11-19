@@ -120,7 +120,6 @@ svg {
   width: 30px;
   height: 30px;
   cursor: pointer;
-  filter: drop-shadow(4px 4px 6px rgba(0, 0, 0, 0.7));
   transition: transform 0.3s, filter 0.3s;
 }
 

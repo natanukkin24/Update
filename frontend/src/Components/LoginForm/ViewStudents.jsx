@@ -97,7 +97,8 @@ const ViewStudents = () => {
               <tbody>
                 {students.map((s, i) => (
                   <tr key={s._id}>
-                    <td>
+                  
+                    <td >
                       {i + 1}. {s.firstname} {s.lastname}
                     </td>
                     <td>{s.gender}</td>
@@ -110,6 +111,7 @@ const ViewStudents = () => {
                         Remove
                       </button>
                     </td>
+                 
                   </tr>
                 ))}
               </tbody>

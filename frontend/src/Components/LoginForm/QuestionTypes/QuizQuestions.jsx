@@ -100,7 +100,7 @@ const QuizQuestions = () => {
   return (
     <div className="quiz-question-container">
       <Sidebar />
-      <h2>Create a New Quiz</h2>
+      <h3>Create a New Quiz</h3>
 
       {/* Quiz Info Section */}
       <section className="quiz-info">
@@ -201,13 +201,13 @@ const QuizQuestions = () => {
         ))}
 
         <button type="button" onClick={addQuestion} disabled={questions.length >= 10}>
-          ➕ Add Question
+           ADD QUESTION 
         </button>
       </section>
 
       {/* Submit */}
       <button type="submit" onClick={handleSubmit} disabled={isSubmitting}>
-        {isSubmitting ? "Creating..." : "Create Quiz"}
+        {isSubmitting ? "Creating..." : "CREATE QUIZ"}
       </button>
 
       {message && <p className="message">{message}</p>}

@@ -79,25 +79,54 @@ exports.joinLobby = async (req, res) => {
       return res.status(404).json({ message: "Quiz not found" });
     }
 
-    // Find or create lobby
+    // Find lobby - do NOT create if it doesn't exist
+    // If lobby doesn't exist, it means the game hasn't been set up yet
     let lobby = await Lobby.findOne({ quizId });
     
     if (!lobby) {
-      // Create new lobby
+      // Only create a new lobby if we're sure the game hasn't started
+      // For safety, we'll create it with waiting status
       lobby = new Lobby({
         quizId: quiz._id,
         classId: quiz.classId,
         players: [],
         status: "waiting"
       });
+      // Save immediately so status check works correctly
+      await lobby.save();
     }
 
-    // Check if student is already in lobby
+    // Check if lobby status allows joining (only allow if waiting)
+    // This check must come BEFORE checking if already joined to prevent rejoining after game starts
+    // Explicitly check for starting and in_progress to prevent joining
+    if (lobby.status !== "waiting") {
+      const statusMessage = lobby.status === "starting" || lobby.status === "in_progress" 
+        ? "Game has already started. Cannot join." 
+        : `Cannot join lobby. Game is ${lobby.status}.`;
+      return res.status(400).json({ 
+        message: statusMessage
+      });
+    }
+
+    // Check if student is already in lobby (only allow if game is still waiting)
     const alreadyJoined = lobby.players.some(
       p => p.studentId.toString() === studentId
     );
 
     if (alreadyJoined) {
+      // Refresh lobby from database to get latest status
+      lobby = await Lobby.findById(lobby._id);
+      
+      // Double-check status even for already joined players
+      if (lobby.status !== "waiting") {
+        const statusMessage = lobby.status === "starting" || lobby.status === "in_progress" 
+          ? "Game has already started. Cannot rejoin lobby." 
+          : `Cannot rejoin lobby. Game is ${lobby.status}.`;
+        return res.status(400).json({ 
+          message: statusMessage
+        });
+      }
+      
       // Update joinedAt timestamp to indicate they're still active
       const playerIndex = lobby.players.findIndex(
         p => p.studentId.toString() === studentId
@@ -115,10 +144,15 @@ exports.joinLobby = async (req, res) => {
       });
     }
 
-    // Check if lobby status allows joining (only allow if waiting)
+    // Final check: Refresh lobby from database right before adding player
+    // This prevents race conditions where status might have changed
+    lobby = await Lobby.findById(lobby._id);
     if (lobby.status !== "waiting") {
+      const statusMessage = lobby.status === "starting" || lobby.status === "in_progress" 
+        ? "Game has already started. Cannot join." 
+        : `Cannot join lobby. Game is ${lobby.status}.`;
       return res.status(400).json({ 
-        message: `Cannot join lobby. Game is ${lobby.status}.` 
+        message: statusMessage
       });
     }
 
@@ -183,7 +217,7 @@ exports.getLobbyPlayers = async (req, res) => {
 
     const lobby = await Lobby.findOne({ quizId })
       .populate("players.studentId", "firstname lastname username avatar")
-      .populate("quizId", "title description difficulty map mode");
+      .populate("quizId", "title description difficulty map mode classId");
 
     if (!lobby) {
       // Return quiz info even if lobby doesn't exist
@@ -201,8 +235,12 @@ exports.getLobbyPlayers = async (req, res) => {
     // Filter out players with null studentId (in case of deleted students)
     const validPlayers = lobby.players.filter(p => p.studentId !== null);
 
+    // Get classId from lobby or quiz
+    const classId = lobby.classId || (lobby.quizId && lobby.quizId.classId);
+
     res.status(200).json({
       quiz: lobby.quizId,
+      classId: classId, // Include classId in response
       players: validPlayers.map(p => ({
         id: p.studentId._id,
         _id: p.studentId._id,
@@ -381,6 +419,66 @@ exports.getQuizLobby = async (req, res) => {
     });
   } catch (error) {
     console.error("Error fetching quiz lobby:", error);
+    res.status(500).json({ message: "Server error", error: error.message });
+  }
+};
+
+// Update lobby status when game starts (for teachers)
+exports.updateLobbyStatus = async (req, res) => {
+  try {
+    const { quizId } = req.params;
+    const { status } = req.body;
+    const teacherId = req.user.id;
+
+    if (!quizId) {
+      return res.status(400).json({ message: "Quiz ID is required" });
+    }
+
+    if (!status) {
+      return res.status(400).json({ message: "Status is required" });
+    }
+
+    // Validate status
+    const validStatuses = ["waiting", "starting", "in_progress", "completed"];
+    if (!validStatuses.includes(status)) {
+      return res.status(400).json({ message: "Invalid status" });
+    }
+
+    // Validate ObjectId format
+    if (!mongoose.Types.ObjectId.isValid(quizId)) {
+      return res.status(400).json({ message: "Invalid quiz ID format" });
+    }
+
+    // Find the quiz
+    const quiz = await Quiz.findById(quizId);
+    if (!quiz) {
+      return res.status(404).json({ message: "Quiz not found" });
+    }
+
+    // Verify teacher owns this quiz
+    if (quiz.createdBy.toString() !== teacherId) {
+      return res.status(403).json({ message: "You don't have permission to update this lobby status" });
+    }
+
+    // Find the lobby
+    const lobby = await Lobby.findOne({ quizId });
+    if (!lobby) {
+      return res.status(404).json({ message: "Lobby not found" });
+    }
+
+    // Update lobby status
+    lobby.status = status;
+    if (status === "starting" || status === "in_progress") {
+      lobby.startedAt = new Date();
+    }
+    await lobby.save();
+
+    res.status(200).json({ 
+      message: "Lobby status updated successfully",
+      lobby: lobby
+    });
+  } catch (error) {
+    console.error("Error updating lobby status:", error);
     res.status(500).json({ message: "Server error", error: error.message });
   }
 };

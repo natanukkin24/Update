@@ -97,10 +97,10 @@
 .main-content2 {
   flex: 1;
   padding: 30px;
-  width: 100%;
+  width: 120vh;
   max-width: calc(80vw - 240px);
   background-color: rgba(247, 230, 196, 0.9);
-  border-radius: 0 20px 20px 0;
+  border-radius: 20px 20px 20px 20px;
   display: flex;
   flex-direction: column;
   align-items: center;

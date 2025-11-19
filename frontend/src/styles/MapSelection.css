@@ -1,27 +1,32 @@
 .map-selection-container {
   display: flex;
-  min-height: 100vh;
-  background: linear-gradient(to right, #eef2f3, #dfe9f3);
+  min-height: 100%;
+  background: #F3CE76;
   font-family: "Poppins", sans-serif;
+  align-items: center;
+  margin-top: 25px;
+  border-radius: 20px 20px 20px 20px;
 }
 
 .map-selection-content {
   flex: 1;
-  padding: 2rem;
+  padding: 30px;
+  align-items: center;
   overflow-y: auto;
 }
 
 .map-selection-content h2 {
   text-align: center;
-  font-size: 2rem;
-  color: #333;
+  font-size: 32px;
+  color: white;
   margin-bottom: 0.5rem;
 }
 
 .subtitle {
   text-align: center;
-  color: #666;
-  margin-bottom: 2rem;
+  color: white;
+  margin-bottom: 10px;
+  font-size: 20px;
 }
 
 .map-grid {
@@ -54,7 +59,7 @@
 
 .map-image-wrapper {
   position: relative;
-  height: 160px;
+  height: 130px;
   overflow: hidden;
 }
 

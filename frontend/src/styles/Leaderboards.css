@@ -14,6 +14,7 @@
   border-radius: 10px 0 0 10px;
 }
 
+
 .sidebar1 {
   width: 250px;
   background-color: #5f8f4f;
@@ -91,6 +92,10 @@
   align-items: center; 
   border-radius: 0 10px 10px 0;
 }
+.leaderboard-container {
+  background-color: transparent !important;
+}
+
 
 
 .leaderboard-title {

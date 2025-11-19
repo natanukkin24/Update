@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
 import "../../styles/Classroom.css";
 import Sidebar from "./Sidebar";
-import { FaChalkboardTeacher, FaUser, FaBook, FaGraduationCap, FaCode, FaTrash } from "react-icons/fa";
+import { FaUser, FaBook, FaGraduationCap, FaCode, FaTrash } from "react-icons/fa";
 
 const Classroom = () => {
   const { classId } = useParams();
@@ -79,10 +79,8 @@ const Classroom = () => {
     return (
       <div className="classroom-page">
         <Sidebar />
-        <div className="classroom-content">
-          <div className="loading-container">
-            <p>Loading classroom details...</p>
-          </div>
+        <div className="loading-container">
+          <p>Loading classroom details...</p>
         </div>
       </div>
     );
@@ -92,13 +90,11 @@ const Classroom = () => {
     return (
       <div className="classroom-page">
         <Sidebar />
-        <div className="classroom-content">
-          <div className="error-container">
-            <p>{error || "Classroom not found."}</p>
-            <button onClick={() => navigate("/my-class-teacher")} className="back-button">
-              Go Back
-            </button>
-          </div>
+        <div className="error-container">
+          <p>{error || "Classroom not found."}</p>
+          <button onClick={() => navigate("/my-class-teacher")} className="back-button">
+            Go Back
+          </button>
         </div>
       </div>
     );
@@ -108,74 +104,63 @@ const Classroom = () => {
     <div className="classroom-page">
       <Sidebar />
 
-      <div className="classroom-content">
-        <div className="classroom-header">
-          <h1>
-            <FaChalkboardTeacher /> CLASSROOM INFORMATION
-          </h1>
-        </div>
-
-        <div className="classroom-card">
-          <div className="classroom-info-section">
-            <div className="info-item">
-              <div className="info-icon">
-                <FaUser />
-              </div>
-              <div className="info-content">
-                <span className="info-label">TEACHER</span>
-                <span className="info-value">
-                  {classroomDetails.teacher?.firstname} {classroomDetails.teacher?.lastname}
-                </span>
-              </div>
+      <div className="classroom-card">
+        <div className="classroom-info-section">
+          {/* Teacher */}
+          <div className="info-item">
+            <div className="info-icon">
+              <FaUser />
             </div>
-
-            <div className="info-item">
-              <div className="info-icon">
-                <FaBook />
-              </div>
-              <div className="info-content">
-                <span className="info-label">SUBJECT</span>
-                <span className="info-value">{classroomDetails.classroom?.subject || "N/A"}</span>
-              </div>
-            </div>
-
-            <div className="info-item">
-              <div className="info-icon">
-                <FaGraduationCap />
-              </div>
-              <div className="info-content">
-                <span className="info-label">GRADE LEVEL</span>
-                <span className="info-value">{classroomDetails.classroom?.gradeLevel || "N/A"}</span>
-              </div>
-            </div>
-
-            <div className="info-item">
-              <div className="info-icon">
-                <FaChalkboardTeacher />
-              </div>
-              <div className="info-content">
-                <span className="info-label">SECTION</span>
-                <span className="info-value">{classroomDetails.classroom?.section || "N/A"}</span>
-              </div>
-            </div>
-
-            <div className="info-item class-code-item">
-              <div className="info-icon">
-                <FaCode />
-              </div>
-              <div className="info-content">
-                <span className="info-label">CLASSROOM CODE</span>
-                <span className="info-value class-code">
-                  {classroomDetails.classroom?.classCode || "N/A"}
-                </span>
-              </div>
+            <div className="info-content">
+              <span className="info-label">TEACHER</span>
+              <span className="info-value">
+                {classroomDetails.teacher?.firstname} {classroomDetails.teacher?.lastname}
+              </span>
             </div>
           </div>
 
-          <div className="classroom-actions">
-            <button className="delete-classroom-btn" onClick={handleDeleteClassroom}>
-              <FaTrash /> DELETE CLASSROOM
-            </button>
+          {/* Subject */}
+          <div className="info-item">
+            <div className="info-icon">
+              <FaBook />
+            </div>
+            <div className="info-content">
+              <span className="info-label">SUBJECT</span>
+              <span className="info-value">{classroomDetails.classroom?.subject || "N/A"}</span>
+            </div>
+          </div>
+
+          {/* Grade Level */}
+          <div className="info-item">
+            <div className="info-icon">
+              <FaGraduationCap />
+            </div>
+            <div className="info-content">
+              <span className="info-label">GRADE LEVEL</span>
+              <span className="info-value">{classroomDetails.classroom?.gradeLevel || "N/A"}</span>
+            </div>
+          </div>
+
+          {/* Section */}
+          <div className="info-item">
+            <div className="info-icon"></div>
+            <div className="info-content">
+              <span className="info-label">SECTION</span>
+              <span className="info-value">{classroomDetails.classroom?.section || "N/A"}</span>
+            </div>
+          </div>
+
+          {/* Classroom Code */}
+          <div className="info-item class-code-item">
+            <div className="info-icon">
+              <FaCode />
+            </div>
+            <div className="info-content">
+              <span className="info-label">CLASSROOM CODE</span>
+              <span className="info-value class-code">
+                {classroomDetails.classroom?.classCode || "N/A"}
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -208,7 +193,3 @@ const Classroom = () => {
 };
 
 export default Classroom;
-
-
-
-
